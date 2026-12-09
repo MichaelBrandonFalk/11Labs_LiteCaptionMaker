@@ -181,13 +181,16 @@ git tag v0.1.7 && git push origin v0.1.7      # triggers the dual-arch build
 
 ## Windows and Linux Mint distributions
 
-Download **v0.1.11** from the [download page](https://michaelbrandonfalk.github.io/11Labs_LiteCaptionMaker/#downloads)
-or [GitHub Release](https://github.com/MichaelBrandonFalk/11Labs_LiteCaptionMaker/releases/tag/v0.1.11).
+Download current builds from the [download page](https://michaelbrandonfalk.github.io/11Labs_LiteCaptionMaker/#downloads).
+Windows is **v0.1.12**; macOS and Linux Mint remain **v0.1.11** with unchanged installers.
 Python is bundled; no terminal is needed to install or run these desktop builds.
 
 - **Windows 10 (1809+) / 11, x86_64:** extract the whole
   `ElevenLabs-Helper-windows-x86_64.zip`, then double-click `ElevenLabs Helper.exe`.
   Keep the `_internal` folder beside the executable. Builds are unsigned.
+  Starting with v0.1.12, the EXE has ProductVersion/FileVersion metadata and a
+  sibling `app-version.json` for desktop-launcher version detection. This is a
+  portable ZIP, not a registered Windows installer.
 - **Linux Mint 21.x / 22.x, amd64:** open `ElevenLabs-Helper-linux-amd64.deb`
   in Package Installer, install, then launch **ElevenLabs Lite Caption Maker**
   from the application menu. The package installs desktop-library dependencies
@@ -221,6 +224,10 @@ creation also requires `dpkg-deb`. Build each OS on that OS; PyInstaller does
 not cross-compile. Use `scripts/set_version.py X.Y.Z` before tagging a new release.
 
 ## Public page and browser version
+
+Sweet Suite Desktop can consume the [desktop release manifest](https://michaelbrandonfalk.github.io/11Labs_LiteCaptionMaker/sweet-suite-release.json)
+using app ID `11labs_litecaptionmaker`. See [package identities and release verification](packaging/sweet-suite/README.md)
+for the stable IDs, legacy aliases, portable layout, and publication workflow.
 
 GitHub Pages serves the static site from `docs/`. It includes:
 
