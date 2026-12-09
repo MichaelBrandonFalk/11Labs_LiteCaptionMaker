@@ -1,0 +1,21 @@
+{
+  "verified": true,
+  "filename": "ElevenLabs-Helper-x86_64.dmg",
+  "version": "0.1.11",
+  "os": "macos",
+  "arch": "x64",
+  "format": "dmg",
+  "sha256": "2fcb84005da3246e460c5a41090ac95063a7bb36e515f51c34942945b76a8b5f",
+  "metadata": {
+    "CFBundleIdentifier": "com.elevenlabshelper.app",
+    "CFBundleShortVersionString": "0.1.11",
+    "CFBundleVersion": "0.1.11",
+    "CFBundleName": "ElevenLabs Helper",
+    "CFBundleDisplayName": "ElevenLabs Helper",
+    "CFBundleExecutable": "ElevenLabs Helper",
+    "binaryArchitectures": [
+      "x86_64"
+    ],
+    "bundleName": "ElevenLabs Helper.app"
+  }
+}

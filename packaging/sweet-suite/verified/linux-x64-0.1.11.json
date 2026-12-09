@@ -1,0 +1,17 @@
+{
+  "verified": true,
+  "filename": "ElevenLabs-Helper-linux-amd64.deb",
+  "version": "0.1.11",
+  "os": "linux",
+  "arch": "x64",
+  "format": "deb",
+  "sha256": "0ff98fb33a22cc6c7e2ebd338a066b2bc33278ac209c603f8e525ee233d17912",
+  "metadata": {
+    "Package": "elevenlabs-helper",
+    "Version": "0.1.11",
+    "Architecture": "amd64",
+    "Description": "ElevenLabs Lite Caption Maker\n Desktop MP3 and WAV transcription queue with SRT, VTT, and DOCX exports.",
+    "executable": "/opt/elevenlabs-helper/ElevenLabs Helper",
+    "elfMachine": 62
+  }
+}

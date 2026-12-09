@@ -4,22 +4,24 @@ on:
   push:
     tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Desktop platforms to build
+        type: choice
+        options: [all, windows, linux]
+        default: all
 
 permissions:
   contents: write
 
 jobs:
   build:
-    name: ${{ matrix.platform }}
-    runs-on: ${{ matrix.runner }}
+    name: ${{ matrix.os == 'windows' && 'Windows x86_64' || 'Linux Mint amd64' }}
+    runs-on: ${{ matrix.os == 'windows' && 'windows-2022' || 'ubuntu-22.04' }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - runner: windows-2022
-            platform: Windows x86_64
-          - runner: ubuntu-22.04
-            platform: Linux Mint amd64
+        os: ${{ fromJSON(inputs.platform == 'windows' && '["windows"]' || inputs.platform == 'linux' && '["linux"]' || '["windows","linux"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,6 +47,12 @@ jobs:
           Expand-Archive out/ElevenLabs-Helper-windows-x86_64.zip -DestinationPath build/windows-check
           $result = Join-Path $env:RUNNER_TEMP 'smoke.txt'
           $exe = Join-Path $PWD 'build/windows-check/ElevenLabs Helper/ElevenLabs Helper.exe'
+          $expected = python -c "from elevenlabs_helper import __version__; print(__version__)"
+          $info = (Get-Item $exe).VersionInfo
+          if ($info.ProductVersion -ne $expected -or $info.FileVersion -ne $expected) { throw 'EXE OS version metadata mismatch' }
+          if ($info.ProductName -ne 'ElevenLabs Lite Caption Maker') { throw 'EXE product name mismatch' }
+          $portable = Get-Content 'build/windows-check/ElevenLabs Helper/app-version.json' | ConvertFrom-Json
+          if ($portable.appId -ne '11labs_litecaptionmaker' -or $portable.version -ne $expected) { throw 'Portable version mismatch' }
           $process = Start-Process -FilePath $exe -ArgumentList '--smoke-test', "`"$result`"" -PassThru
           if (-not $process.WaitForExit(60000)) { $process.Kill(); throw 'App startup timed out' }
           if (Test-Path $result) { Get-Content $result }
@@ -53,6 +61,8 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get install -y ./out/ElevenLabs-Helper-linux-amd64.deb
+          expected=$(python -c 'from elevenlabs_helper import __version__; print(__version__)')
+          test "$(dpkg-query -W -f='${Version}' elevenlabs-helper)" = "$expected"
           timeout 60 xvfb-run -a "/opt/elevenlabs-helper/ElevenLabs Helper" --smoke-test "$RUNNER_TEMP/smoke.txt"
           cat "$RUNNER_TEMP/smoke.txt"
       - name: Check Linux package on Mint 22 base
@@ -64,6 +74,15 @@ jobs:
             timeout 60 xvfb-run -a "/opt/elevenlabs-helper/ElevenLabs Helper" --smoke-test /tmp/smoke.txt
             cat /tmp/smoke.txt
           '
+      - name: Verify final installer metadata and checksum
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then
+            artifact=out/ElevenLabs-Helper-windows-x86_64.zip
+          else
+            artifact=out/ElevenLabs-Helper-linux-amd64.deb
+          fi
+          python scripts/verify_desktop_package.py "$artifact" --output "$artifact.verified.json"
       - uses: actions/upload-artifact@v4
         with:
           name: ElevenLabs-Helper-${{ runner.os }}

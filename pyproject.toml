@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "elevenlabs-helper"
-version = "0.1.11"
+dynamic = ["version"]
 description = "Transcribe MP3 and WAV audio via ElevenLabs Scribe and manage deliverables. Reusable engine and cross-platform desktop GUI."
 requires-python = ">=3.12,<3.14"
 dependencies = [
@@ -43,6 +43,9 @@ packages = [
     "elevenlabs_helper.desktop.windows",
     "elevenlabs_helper.desktop.widgets",
 ]
+
+[tool.setuptools.dynamic]
+version = {attr = "elevenlabs_helper.__version__"}
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

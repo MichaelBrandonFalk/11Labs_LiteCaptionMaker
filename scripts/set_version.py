@@ -13,8 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def replace(path: Path, pattern: str, repl: str) -> None:
     text = path.read_text()
-    new = re.sub(pattern, repl, text, count=1, flags=re.MULTILINE)
-    if new == text:
+    new, count = re.subn(pattern, repl, text, count=1, flags=re.MULTILINE)
+    if count != 1:
         raise SystemExit(f"version pattern not found in {path}")
     path.write_text(new)
 
@@ -24,10 +24,9 @@ def main() -> int:
     parser.add_argument("version", help="Semantic version without a leading v, e.g. 0.1.7")
     args = parser.parse_args()
     version = args.version.strip().lstrip("v")
-    if not re.fullmatch(r"\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?", version):
-        raise SystemExit("version must look like 0.1.7")
+    if not re.fullmatch(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)", version) or version == "0.0.0":
+        raise SystemExit("version must be MAJOR.MINOR.PATCH and not 0.0.0")
 
-    replace(ROOT / "pyproject.toml", r'^version = ".+"$', f'version = "{version}"')
     replace(
         ROOT / "elevenlabs_helper" / "__init__.py",
         r'^__version__ = ".+"$',

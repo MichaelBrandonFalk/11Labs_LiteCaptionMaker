@@ -14,6 +14,9 @@ from pathlib import Path
 from PyInstaller.utils.hooks import collect_data_files
 
 from elevenlabs_helper import __version__
+from elevenlabs_helper.packaging_metadata import BUNDLE_ID, check_release_tag, windows_version_resource
+
+check_release_tag()
 
 ROOT = Path(os.getcwd())
 
@@ -54,6 +57,7 @@ exe = EXE(
     name="ElevenLabs Helper",
     console=False,
     target_arch=target_arch,
+    version=windows_version_resource() if sys.platform == "win32" else None,
 )
 coll = COLLECT(
     exe,
@@ -66,7 +70,7 @@ if sys.platform == "darwin":
         coll,
         name="ElevenLabs Helper.app",
         icon=None,
-        bundle_identifier="com.elevenlabshelper.app",
+        bundle_identifier=BUNDLE_ID,
         info_plist={
             "CFBundleShortVersionString": __version__,
             "CFBundleVersion": __version__,

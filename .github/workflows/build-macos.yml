@@ -46,6 +46,10 @@ jobs:
           shasum -a 256 "ElevenLabs-Helper-${{ matrix.arch }}.dmg" \
             | tee "ElevenLabs-Helper-${{ matrix.arch }}.dmg.sha256"
 
+      - name: Verify final DMG metadata and checksum
+        # Evidence is generated from the final DMG, not a pre-packaging directory.
+        run: python scripts/verify_desktop_package.py out/ElevenLabs-Helper-${{ matrix.arch }}.dmg --output out/ElevenLabs-Helper-${{ matrix.arch }}.dmg.verified.json
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:

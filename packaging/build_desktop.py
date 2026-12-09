@@ -7,6 +7,7 @@ import subprocess
 import sys
 
 from elevenlabs_helper import __version__
+from elevenlabs_helper.packaging_metadata import release_version, write_portable_version
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,7 @@ APP = "ElevenLabs Helper"
 
 
 def main() -> None:
+    release_version()
     if sys.platform not in ("win32", "linux"):
         raise SystemExit("Build on Windows or Linux; use build_dmg.sh for macOS.")
     subprocess.run(
@@ -23,6 +25,7 @@ def main() -> None:
     output = ROOT / "out"
     output.mkdir(exist_ok=True)
     bundle = ROOT / "dist" / APP
+    write_portable_version(bundle)
     if sys.platform == "win32":
         archive = shutil.make_archive(
             str(output / "ElevenLabs-Helper-windows-x86_64"),
