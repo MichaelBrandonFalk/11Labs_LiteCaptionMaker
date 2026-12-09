@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "appId": "11labs_litecaptionmaker",
+  "name": "ElevenLabs Lite Caption Maker",
+  "downloads": [
+    {
+      "version": "0.1.11",
+      "os": "linux",
+      "arch": "x64",
+      "format": "deb",
+      "url": "https://github.com/MichaelBrandonFalk/11Labs_LiteCaptionMaker/releases/download/v0.1.11/ElevenLabs-Helper-linux-amd64.deb",
+      "sha256": "0ff98fb33a22cc6c7e2ebd338a066b2bc33278ac209c603f8e525ee233d17912"
+    },
+    {
+      "version": "0.1.11",
+      "os": "macos",
+      "arch": "arm64",
+      "format": "dmg",
+      "url": "https://github.com/MichaelBrandonFalk/11Labs_LiteCaptionMaker/releases/download/v0.1.11/ElevenLabs-Helper-arm64.dmg",
+      "sha256": "1591f2e5610d410ec1aecf8e9db2706b5d6224b0660d1d28b693253793e5eb13"
+    },
+    {
+      "version": "0.1.11",
+      "os": "macos",
+      "arch": "x64",
+      "format": "dmg",
+      "url": "https://github.com/MichaelBrandonFalk/11Labs_LiteCaptionMaker/releases/download/v0.1.11/ElevenLabs-Helper-x86_64.dmg",
+      "sha256": "2fcb84005da3246e460c5a41090ac95063a7bb36e515f51c34942945b76a8b5f"
+    },
+    {
+      "version": "0.1.12",
+      "os": "windows",
+      "arch": "x64",
+      "format": "zip",
+      "url": "https://github.com/MichaelBrandonFalk/11Labs_LiteCaptionMaker/releases/download/v0.1.12/ElevenLabs-Helper-windows-x86_64.zip",
+      "sha256": "92be22500ff7236cd05c092fdea8c251ad17c6c4e0bf1f34a3ba40895ee10849"
+    }
+  ]
+}
